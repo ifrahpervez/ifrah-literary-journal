@@ -150,7 +150,22 @@ async function setupArchive() {
   const category = document.getElementById('category');
   const year = document.getElementById('year');
   const sort = document.getElementById('sort');
-  const entries = await getPublishedEntries();
+ 
+let entries;
+
+try {
+  entries = await getPublishedEntries();
+  list.setAttribute('aria-busy', 'false');
+} catch (error) {
+  console.error('Could not load the archive:', error);
+
+  list.setAttribute('aria-busy', 'false');
+  list.innerHTML =
+    '<p class="empty-state">The archive could not be loaded. Please refresh the page and try again.</p>';
+
+  return;
+}
+
 
   [...new Set(entries.map(entry => (entry.date || '').slice(0, 4)).filter(Boolean))]
     .sort().reverse()
@@ -185,52 +200,67 @@ async function setupArchive() {
   update();
 }
 
-
 async function setupArticle() {
   const root = document.getElementById('article-content');
   if (!root) return;
 
   const id = new URLSearchParams(location.search).get('id');
-  const entry = id ? await getPublishedEntryById(id) : null;
 
-  if (!entry) {
-    root.innerHTML = '<p class="empty-state">This article is not available or has not been published.</p>';
-    return;
+  try {
+    const entry = id ? await getPublishedEntryById(id) : null;
+
+    root.setAttribute('aria-busy', 'false');
+
+    if (!entry) {
+      root.innerHTML =
+        '<p class="empty-state">This article is not available or has not been published.</p>';
+      return;
+    }
+
+    document.title = `${entry.title || 'Article'} — LUMORA`;
+
+    root.innerHTML = `
+      <article class="lumora-article">
+
+        <div class="article-meta">
+          <span>${esc(entry.section || 'Writing')}</span>
+          <span class="article-date">${esc(entry.date || '')}</span>
+        </div>
+
+        <h1>${esc(entry.title || 'Untitled')}</h1>
+
+        ${entry.intro ? `<p class="heading-note">${esc(entry.intro)}</p>` : ''}
+
+        <div class="article-body">
+          ${(entry.content || '').split(/\n\s*\n/).map(paragraph =>
+            '<p>' + esc(paragraph).replace(/\n/g, '<br>') + '</p>'
+          ).join('')}
+        </div>
+
+        ${entry.reference ? `
+          <p class="small-note article-reference">
+            Reference:
+            <a href="${esc(entry.reference)}" target="_blank" rel="noopener noreferrer">Open original source ↗</a>
+          </p>` : ''}
+
+        <div class="article-actions">
+          <a class="outline-button" href="${pageFor(entry.section)}">Back to ${esc(entry.section || 'Writing')}</a>
+          <button class="outline-button" onclick="window.print()">Print</button>
+        </div>
+
+      </article>`;
+
+  } catch (error) {
+    console.error('Could not display the article:', error);
+
+    root.setAttribute('aria-busy', 'false');
+    root.innerHTML =
+      '<p class="empty-state">This article could not be loaded. Please refresh the page and try again.</p>';
   }
-
-  document.title = `${entry.title || 'Article'} — LUMORA`;
-
-  root.innerHTML = `
-    <article class="lumora-article">
-
-      <div class="article-meta">
-        <span>${esc(entry.section || 'Writing')}</span>
-        <span class="article-date">${esc(entry.date || '')}</span>
-      </div>
-
-      <h1>${esc(entry.title || 'Untitled')}</h1>
-
-      ${entry.intro ? `<p class="heading-note">${esc(entry.intro)}</p>` : ''}
-
-      <div class="article-body">
-        ${(entry.content || '').split(/\n\s*\n/).map(paragraph =>
-          '<p>' + esc(paragraph).replace(/\n/g, '<br>') + '</p>'
-        ).join('')}
-      </div>
-
-      ${entry.reference ? `
-        <p class="small-note article-reference">
-          Reference:
-          <a href="${esc(entry.reference)}" target="_blank" rel="noopener noreferrer">Open original source ↗</a>
-        </p>` : ''}
-
-      <div class="article-actions">
-        <a class="outline-button" href="${pageFor(entry.section)}">Back to ${esc(entry.section || 'Writing')}</a>
-        <button class="outline-button" onclick="window.print()">Print</button>
-      </div>
-
-    </article>`;
 }
+
+
+
 
 
 function isUuid(value) {
