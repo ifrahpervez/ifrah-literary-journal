@@ -3649,3 +3649,40 @@ body.lumora-home .lumora-hero-content {
     font-size: 20px !important;
   }
 }
+/* LUMORA — ARTICLE AND ARCHIVE LOADING STATES */
+
+.lumora-loading {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 12px;
+  margin: 22px 0;
+  padding: 18px 0;
+  color: #78685d;
+  font-family: var(--body);
+  font-size: 13px;
+  letter-spacing: .3px;
+}
+
+.loading-spinner {
+  display: inline-block;
+  flex: 0 0 17px;
+  width: 17px;
+  height: 17px;
+  border: 2px solid #ded2c7;
+  border-top-color: #987568;
+  border-radius: 50%;
+  animation: lumora-spin .8s linear infinite;
+}
+
+@keyframes lumora-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .loading-spinner {
+    animation: none;
+  }
+}
