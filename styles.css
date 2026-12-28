@@ -3686,3 +3686,249 @@ body.lumora-home .lumora-hero-content {
     animation: none;
   }
 }
+/* =========================================
+   LUMORA — WRITER PAGE EDITORIAL REDESIGN
+   ========================================= */
+
+body:has(.writer-page) .writer-page {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 0 0 90px;
+  background: #f4f0e8;
+}
+
+/* HERO BANNER */
+
+body:has(.writer-page) .writer-editorial-hero {
+  position: relative;
+  width: 100%;
+  height: clamp(390px, 46vw, 570px);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  background: #28231f;
+}
+
+body:has(.writer-page) .writer-editorial-hero__image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 24%;
+}
+
+body:has(.writer-page) .writer-editorial-hero__shade {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(
+      90deg,
+      rgba(40, 35, 31, 0.91) 0%,
+      rgba(40, 35, 31, 0.72) 36%,
+      rgba(40, 35, 31, 0.16) 76%,
+      rgba(40, 35, 31, 0.08) 100%
+    );
+}
+
+body:has(.writer-page) .writer-editorial-hero__copy {
+  position: relative;
+  z-index: 2;
+  width: min(680px, 84%);
+  margin-left: 8%;
+  color: #f8f1e7;
+}
+
+body:has(.writer-page) .writer-editorial-overline {
+  margin: 0 0 22px;
+  color: #d0aa94;
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+}
+
+body:has(.writer-page) .writer-editorial-hero__copy h1 {
+  margin: 0;
+  color: #f8f1e7;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: clamp(54px, 7vw, 92px);
+  font-weight: 400;
+  line-height: 0.98;
+  letter-spacing: -2px;
+}
+
+body:has(.writer-page) .writer-editorial-hero__copy h1 em {
+  color: #d6b6a3;
+  font-weight: 400;
+}
+
+body:has(.writer-page) .writer-editorial-role {
+  margin: 22px 0 0;
+  color: #eee3d8;
+  font-family: inherit;
+  font-size: 14px;
+  letter-spacing: 1.2px;
+}
+
+/* INTRODUCTION */
+
+body:has(.writer-page) .writer-editorial-intro {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 85px 30px 68px;
+  border-bottom: 1px solid rgba(73, 53, 45, 0.19);
+}
+
+body:has(.writer-page) .writer-editorial-kicker {
+  margin: 0 0 25px;
+  color: #987568;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+}
+
+body:has(.writer-page) .writer-editorial-intro p:not(.writer-editorial-kicker) {
+  color: #49352d;
+  font-family: inherit;
+  font-size: 16px;
+  line-height: 1.95;
+  margin: 0 0 19px;
+}
+
+body:has(.writer-page) .writer-editorial-intro .writer-editorial-lead {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: clamp(23px, 2.5vw, 29px);
+  line-height: 1.55;
+}
+
+/* BIOGRAPHY SECTIONS */
+
+body:has(.writer-page) .writer-editorial-body {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 12px 30px 0;
+}
+
+body:has(.writer-page) .writer-editorial-section {
+  display: grid;
+  grid-template-columns: 75px minmax(0, 1fr);
+  gap: 30px;
+  padding: 55px 0;
+  border-bottom: 1px solid rgba(73, 53, 45, 0.17);
+}
+
+body:has(.writer-page) .writer-editorial-section:last-child {
+  border-bottom: none;
+}
+
+body:has(.writer-page) .writer-editorial-number {
+  padding-top: 7px;
+  color: #987568;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 25px;
+  font-weight: 500;
+}
+
+body:has(.writer-page) .writer-editorial-section__content h2 {
+  margin: 0 0 23px;
+  color: #28231f;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: clamp(29px, 3vw, 37px);
+  font-weight: 500;
+  line-height: 1.2;
+}
+
+body:has(.writer-page) .writer-editorial-section__content p {
+  margin: 0 0 18px;
+  color: #49352d;
+  font-family: inherit;
+  font-size: 15px;
+  line-height: 1.95;
+}
+
+body:has(.writer-page) .writer-editorial-section__content p:last-child {
+  margin-bottom: 0;
+}
+
+/* MOBILE LAYOUT */
+
+@media (max-width: 700px) {
+  body:has(.writer-page) .writer-editorial-hero {
+    height: 440px;
+  }
+
+  body:has(.writer-page) .writer-editorial-hero__image {
+    object-position: 58% 20%;
+  }
+
+  body:has(.writer-page) .writer-editorial-hero__shade {
+    background:
+      linear-gradient(
+        0deg,
+        rgba(40, 35, 31, 0.91) 0%,
+        rgba(40, 35, 31, 0.60) 48%,
+        rgba(40, 35, 31, 0.12) 100%
+      );
+  }
+
+  body:has(.writer-page) .writer-editorial-hero__copy {
+    width: 86%;
+    margin: 150px 7% 0;
+  }
+
+  body:has(.writer-page) .writer-editorial-overline {
+    font-size: 9px;
+    letter-spacing: 2px;
+  }
+
+  body:has(.writer-page) .writer-editorial-hero__copy h1 {
+    font-size: 57px;
+  }
+
+  body:has(.writer-page) .writer-editorial-role {
+    font-size: 12px;
+    line-height: 1.6;
+  }
+
+  body:has(.writer-page) .writer-editorial-intro {
+    padding: 58px 25px 45px;
+  }
+
+  body:has(.writer-page) .writer-editorial-intro p:not(.writer-editorial-kicker) {
+    font-size: 14px;
+    line-height: 1.85;
+  }
+
+  body:has(.writer-page) .writer-editorial-intro .writer-editorial-lead {
+    font-size: 23px;
+    line-height: 1.55;
+  }
+
+  body:has(.writer-page) .writer-editorial-body {
+    padding: 0 25px;
+  }
+
+  body:has(.writer-page) .writer-editorial-section {
+    grid-template-columns: 38px minmax(0, 1fr);
+    gap: 14px;
+    padding: 38px 0;
+  }
+
+  body:has(.writer-page) .writer-editorial-number {
+    font-size: 20px;
+  }
+
+  body:has(.writer-page) .writer-editorial-section__content h2 {
+    font-size: 28px;
+    margin-bottom: 17px;
+  }
+
+  body:has(.writer-page) .writer-editorial-section__content p {
+    font-size: 14px;
+    line-height: 1.85;
+  }
+}
